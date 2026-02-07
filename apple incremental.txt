@@ -1,0 +1,29 @@
+local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+
+local targetName = "Kristux06"
+local folderName = "Kristux06_Spawns"
+
+RunService.RenderStepped:Connect(function()
+    local player = Players:FindFirstChild(targetName)
+    local folder = Workspace:FindFirstChild(folderName)
+    
+    if player and player.Character and folder then
+        local root = player.Character:FindFirstChild("HumanoidRootPart")
+        
+        if root then
+            for _, model in pairs(folder:GetChildren()) do
+                -- Convert the model name to a number to check the range
+                local modelNum = tonumber(model.Name)
+                
+                -- This checks if the name is a number AND if it's between 1 and 20
+                if modelNum and modelNum >= 1 and modelNum <= 20 then
+                    -- Spread them out slightly so they don't look like one giant block
+                    local randomOffset = Vector3.new(math.random(-3, 3), 4, math.random(-3, 3))
+                    model:PivotTo(root.CFrame * CFrame.new(randomOffset))
+                end
+            end
+        end
+    end
+end)
